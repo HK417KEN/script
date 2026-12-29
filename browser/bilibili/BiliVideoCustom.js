@@ -200,6 +200,7 @@ class BiliVideoSkipLogin {
         if (this.emitter) {
             this.emitter.Listener(() => {
                 this.closeFirstVideoToast()
+                this.removeCommentsLoginTipRunCounts = this.removeCommentsLoginTipRunTimes
                 this.removeCommentsLoginTip()
             })
         }
@@ -233,7 +234,6 @@ class BiliVideoSkipLogin {
     }
 
     removeCommentsLoginTip() {
-        this.removeCommentsLoginTipRunCounts = this.removeCommentsLoginTipRunTimes
         this.removeCommentsLoginTipTimeoutId = setTimeout(() => {
             let elCloseToastTarget = document.querySelector(this.elLoopRemoveCommentsLoginTipTriggerSelector)
             if (elCloseToastTarget) {
@@ -241,7 +241,7 @@ class BiliVideoSkipLogin {
                 if (elLoopRemoveCommentsLoginTipTarget) {
                     elLoopRemoveCommentsLoginTipTarget.style.setProperty('display', 'none')
                     this.removeCommentsLoginTipRunCounts -= 1
-                    if (this.removeCommentsLoginTipRunCounts !== 0) {
+                    if (this.removeCommentsLoginTipRunCounts > 0) {
                         this.removeCommentsLoginTip()
                     }
                 } else {
