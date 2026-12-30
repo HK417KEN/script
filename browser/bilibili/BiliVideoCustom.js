@@ -166,6 +166,8 @@ class BiliVideoSkipLogin {
 
     elLoopCloseTriggerSelector = '.bili-mini-login-right-wp'
     elLoopCloseTargetSelector = '.bili-mini-content-wp .bili-mini-close-icon'
+    el2LoopCloseTriggerSelector = '.bili-mini-mask'
+    el2LoopCloseTargetSelector = '.bili-mini-mask .bili-mini-close-icon'
     elFullScreenSelector = '.bpx-player-ctrl-btn.bpx-player-ctrl-full'
     loopCloseTimeoutId = 0
     loopCloseTimeoutMS = 200
@@ -210,8 +212,9 @@ class BiliVideoSkipLogin {
     loopClose() {
         this.loopCloseTimeoutId = setTimeout(() => {
             let elLoopCloseTrigger = document.querySelector(this.elLoopCloseTriggerSelector)
-            if (elLoopCloseTrigger) {
-                let elTarget = document.querySelector(this.elLoopCloseTargetSelector)
+            let el2LoopCloseTrigger = document.querySelector(this.el2LoopCloseTriggerSelector)
+            if (elLoopCloseTrigger || el2LoopCloseTrigger) {
+                let elTarget = elLoopCloseTrigger ? document.querySelector(this.elLoopCloseTargetSelector) : document.querySelector(this.el2LoopCloseTargetSelector)
                 elTarget.click()
                 let elFullScreen = document.querySelector(this.elFullScreenSelector)
                 if (elFullScreen) {
